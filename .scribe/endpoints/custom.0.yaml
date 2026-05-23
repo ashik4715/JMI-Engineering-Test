@@ -1,0 +1,530 @@
+- httpMethods:
+    - POST
+  uri: api/auth-token
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'POST api/auth-token — obtain Sanctum token.'
+    description: 'Authenticate with username and password to receive a Sanctum personal access token.'
+    authenticated: false
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  bodyParameters:
+    username:
+      name: username
+      description: 'Your username.'
+      required: true
+      example: admin
+      type: string
+    password:
+      name: password
+      description: 'Your password.'
+      required: true
+      example: admin
+      type: string
+
+- httpMethods:
+    - GET
+  uri: api/users/me
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'GET /api/users/me — current user.'
+    description: 'Returns the currently authenticated user.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - GET
+  uri: api/users
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'GET /api/users — list users.'
+    description: 'List users (filtered to self).'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - GET
+  uri: 'api/users/{username}'
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'GET /api/users/{username} — show user.'
+    description: 'Show a specific user by username.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  urlParameters:
+    username:
+      name: username
+      description: 'The username of the user.'
+      required: true
+      example: admin
+      type: string
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - PATCH
+  uri: 'api/users/{username}'
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'PATCH /api/users/{username} — update user.'
+    description: 'Update a user profile by username.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  urlParameters:
+    username:
+      name: username
+      description: 'The username of the user.'
+      required: true
+      example: admin
+      type: string
+  bodyParameters:
+    name:
+      name: name
+      description: 'Must not be greater than 255 characters.'
+      required: false
+      example: 'Admin User'
+      type: string
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - GET
+  uri: api/anemometers/recent-readings
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'GET /api/anemometers/recent-readings — anemometers with recent readings.'
+    description: 'Anemometers with average speeds and 5 recent readings.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - GET
+  uri: api/anemometers
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'GET /api/anemometers — list anemometers.'
+    description: 'Paginated list of anemometers.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - POST
+  uri: api/anemometers
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'POST /api/anemometers — create anemometer.'
+    description: 'Create a new anemometer.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  bodyParameters:
+    name:
+      name: name
+      description: 'Must not be greater than 100 characters.'
+      required: true
+      example: 'Anemometer1'
+      type: string
+    longitude:
+      name: longitude
+      description: 'Must be between -180 and 180.'
+      required: true
+      example: -73.935242
+      type: number
+    latitude:
+      name: latitude
+      description: 'Must be between -90 and 90.'
+      required: true
+      example: 40.712776
+      type: number
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - GET
+  uri: 'api/anemometers/{id}'
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'GET /api/anemometers/{id} — show anemometer.'
+    description: 'Show a specific anemometer by UUID.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  urlParameters:
+    id:
+      name: id
+      description: 'The UUID of the anemometer.'
+      required: true
+      example: '550e8400-e29b-41d4-a716-446655440000'
+      type: string
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - PUT
+    - PATCH
+  uri: 'api/anemometers/{id}'
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'PUT/PATCH /api/anemometers/{id} — update anemometer.'
+    description: 'Update a specific anemometer.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  urlParameters:
+    id:
+      name: id
+      description: 'The UUID of the anemometer.'
+      required: true
+      example: '550e8400-e29b-41d4-a716-446655440000'
+      type: string
+  bodyParameters:
+    name:
+      name: name
+      description: 'Must not be greater than 100 characters.'
+      required: false
+      example: 'Updated Anemometer'
+      type: string
+    longitude:
+      name: longitude
+      description: 'Must be between -180 and 180.'
+      required: false
+      example: -73.935242
+      type: number
+    latitude:
+      name: latitude
+      description: 'Must be between -90 and 90.'
+      required: false
+      example: 40.712776
+      type: number
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - DELETE
+  uri: 'api/anemometers/{id}'
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'DELETE /api/anemometers/{id} — delete anemometer.'
+    description: 'Delete a specific anemometer.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  urlParameters:
+    id:
+      name: id
+      description: 'The UUID of the anemometer.'
+      required: true
+      example: '550e8400-e29b-41d4-a716-446655440000'
+      type: string
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - GET
+  uri: 'api/anemometers/{anemometer}/readings'
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'GET /api/anemometers/{anemometer}/readings — nested readings list.'
+    description: 'List readings for a specific anemometer.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  urlParameters:
+    anemometer:
+      name: anemometer
+      description: 'The UUID of the anemometer.'
+      required: true
+      example: '550e8400-e29b-41d4-a716-446655440000'
+      type: string
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - GET
+  uri: 'api/anemometers/{anemometer}/readings/{reading}'
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'GET /api/anemometers/{anemometer}/readings/{reading} — nested reading detail.'
+    description: 'Show a specific reading for a specific anemometer.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  urlParameters:
+    anemometer:
+      name: anemometer
+      description: 'The UUID of the anemometer.'
+      required: true
+      example: '550e8400-e29b-41d4-a716-446655440000'
+      type: string
+    reading:
+      name: reading
+      description: 'The UUID of the reading.'
+      required: true
+      example: '660e8400-e29b-41d4-a716-446655440001'
+      type: string
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - GET
+  uri: api/readings
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'GET /api/readings — list readings.'
+    description: 'Paginated list of readings, filterable by tags_any / tags_exact.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  queryParameters:
+    tags_any:
+      name: tags_any
+      description: 'Filter readings that have any of the given tags (comma-separated).'
+      required: false
+      example: gusty,steady
+      type: string
+    tags_exact:
+      name: tags_exact
+      description: 'Filter readings that have exactly the given set of tags (comma-separated).'
+      required: false
+      example: gusty,steady
+      type: string
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - POST
+  uri: api/readings
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'POST /api/readings — create (syncs tags by name).'
+    description: 'Create a new reading with optional tag synchronization.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  bodyParameters:
+    speed:
+      name: speed
+      description: 'Wind speed in knots.'
+      required: true
+      example: 12.5
+      type: number
+    recorded_at:
+      name: recorded_at
+      description: 'Must be a valid date.'
+      required: true
+      example: '2026-05-23T12:00:00'
+      type: string
+    anemometer:
+      name: anemometer
+      description: 'The UUID of an existing anemometer.'
+      required: true
+      example: '550e8400-e29b-41d4-a716-446655440000'
+      type: string
+    tags:
+      name: tags
+      description: 'List of tag names to attach.'
+      required: false
+      example:
+        - gusty
+        - steady
+      type: 'string[]'
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - GET
+  uri: 'api/readings/{id}'
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'GET /api/readings/{id} — show reading.'
+    description: 'Show a specific reading with embedded anemometer.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  urlParameters:
+    id:
+      name: id
+      description: 'The UUID of the reading.'
+      required: true
+      example: '660e8400-e29b-41d4-a716-446655440001'
+      type: string
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - PUT
+    - PATCH
+  uri: 'api/readings/{id}'
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'PUT/PATCH /api/readings/{id} — update (re-syncs tags when provided).'
+    description: 'Update a reading and optionally re-sync tags.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  urlParameters:
+    id:
+      name: id
+      description: 'The UUID of the reading.'
+      required: true
+      example: '660e8400-e29b-41d4-a716-446655440001'
+      type: string
+  bodyParameters:
+    speed:
+      name: speed
+      description: 'Wind speed in knots.'
+      required: false
+      example: 15.3
+      type: number
+    recorded_at:
+      name: recorded_at
+      description: 'Must be a valid date.'
+      required: false
+      example: '2026-05-23T14:00:00'
+      type: string
+    tags:
+      name: tags
+      description: 'List of tag names to attach.'
+      required: false
+      example:
+        - gusty
+      type: 'string[]'
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - DELETE
+  uri: 'api/readings/{id}'
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'DELETE /api/readings/{id} — delete reading.'
+    description: 'Delete a specific reading.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  urlParameters:
+    id:
+      name: id
+      description: 'The UUID of the reading.'
+      required: true
+      example: '660e8400-e29b-41d4-a716-446655440001'
+      type: string
+  auth:
+    - Authorization: 'Bearer {token}'
+
+- httpMethods:
+    - POST
+  uri: api/readings/export
+  metadata:
+    groupName: Endpoints
+    groupDescription: ''
+    subgroup: ''
+    subgroupDescription: ''
+    title: 'POST /api/readings/export — export readings as JSON or CSV.'
+    description: 'Export readings with optional tag filtering. Returns a file download. Supports json and csv formats.'
+    authenticated: true
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  auth:
+    - Authorization: 'Bearer {token}'
+  bodyParameters:
+    format:
+      name: format
+      description: 'Export format. Supported: json, csv.'
+      required: false
+      example: csv
+      type: string
+  responses:
+    - status: 200
+      description: 'File download (CSV or JSON).'
+      content: '{"speed": 12.5, "recorded_at": "2026-05-23T12:00:00Z", "anemometer_id": "550e8400-e29b-41d4-a716-446655440000", "tags": ["gusty"]}'
+    - status: 422
+      description: 'Invalid format.'
+      content: '{"message": "Invalid format. Supported: json, csv"}'

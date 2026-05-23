@@ -1,0 +1,645 @@
+{
+    "variable": [
+        {
+            "id": "baseUrl",
+            "key": "baseUrl",
+            "type": "string",
+            "name": "string",
+            "value": "http:\/\/localhost:8000"
+        }
+    ],
+    "info": {
+        "name": "Wind4Life API Documentation",
+        "_postman_id": "cad190ad-a84b-4817-a6a9-e5018ff952aa",
+        "description": "",
+        "schema": "https:\/\/schema.getpostman.com\/json\/collection\/v2.1.0\/collection.json"
+    },
+    "item": [
+        {
+            "name": "Endpoints",
+            "description": "",
+            "item": [
+                {
+                    "name": "POST api\/auth-token \u2014 obtain Sanctum token.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/auth-token",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/auth-token"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"username\":\"admin\",\"password\":\"admin\"}"
+                        },
+                        "description": "Authenticate with username and password to receive a Sanctum personal access token.",
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET \/api\/users\/me \u2014 current user.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/users\/me",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/users\/me"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Returns the currently authenticated user."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET \/api\/users \u2014 list users.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/users",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/users"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "List users (filtered to self)."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET \/api\/users\/{username} \u2014 show user.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/users\/:username",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/users\/:username",
+                            "variable": [
+                                {
+                                    "id": "username",
+                                    "key": "username",
+                                    "value": "admin",
+                                    "description": "The username of the user."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Show a specific user by username."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "PATCH \/api\/users\/{username} \u2014 update user.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/users\/:username",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/users\/:username",
+                            "variable": [
+                                {
+                                    "id": "username",
+                                    "key": "username",
+                                    "value": "admin",
+                                    "description": "The username of the user."
+                                }
+                            ]
+                        },
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Admin User\"}"
+                        },
+                        "description": "Update a user profile by username."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET \/api\/anemometers\/recent-readings \u2014 anemometers with recent readings.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/anemometers\/recent-readings",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/anemometers\/recent-readings"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Anemometers with average speeds and 5 recent readings."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET \/api\/anemometers \u2014 list anemometers.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/anemometers",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/anemometers"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Paginated list of anemometers."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST \/api\/anemometers \u2014 create anemometer.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/anemometers",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/anemometers"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Anemometer1\",\"longitude\":-73.935242,\"latitude\":40.712776}"
+                        },
+                        "description": "Create a new anemometer."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET \/api\/anemometers\/{id} \u2014 show anemometer.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/anemometers\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/anemometers\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "550e8400-e29b-41d4-a716-446655440000",
+                                    "description": "The UUID of the anemometer."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Show a specific anemometer by UUID."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "PUT\/PATCH \/api\/anemometers\/{id} \u2014 update anemometer.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/anemometers\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/anemometers\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "550e8400-e29b-41d4-a716-446655440000",
+                                    "description": "The UUID of the anemometer."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"name\":\"Updated Anemometer\",\"longitude\":-73.935242,\"latitude\":40.712776}"
+                        },
+                        "description": "Update a specific anemometer."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "DELETE \/api\/anemometers\/{id} \u2014 delete anemometer.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/anemometers\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/anemometers\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "550e8400-e29b-41d4-a716-446655440000",
+                                    "description": "The UUID of the anemometer."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Delete a specific anemometer."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET \/api\/anemometers\/{anemometer}\/readings \u2014 nested readings list.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/anemometers\/:anemometer\/readings",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/anemometers\/:anemometer\/readings",
+                            "variable": [
+                                {
+                                    "id": "anemometer",
+                                    "key": "anemometer",
+                                    "value": "550e8400-e29b-41d4-a716-446655440000",
+                                    "description": "The UUID of the anemometer."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "List readings for a specific anemometer."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET \/api\/anemometers\/{anemometer}\/readings\/{reading} \u2014 nested reading detail.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/anemometers\/:anemometer\/readings\/:reading",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/anemometers\/:anemometer\/readings\/:reading",
+                            "variable": [
+                                {
+                                    "id": "anemometer",
+                                    "key": "anemometer",
+                                    "value": "550e8400-e29b-41d4-a716-446655440000",
+                                    "description": "The UUID of the anemometer."
+                                },
+                                {
+                                    "id": "reading",
+                                    "key": "reading",
+                                    "value": "660e8400-e29b-41d4-a716-446655440001",
+                                    "description": "The UUID of the reading."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Show a specific reading for a specific anemometer."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET \/api\/readings \u2014 list readings.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/readings",
+                            "query": [
+                                {
+                                    "key": "tags_any",
+                                    "value": "gusty%2Csteady",
+                                    "description": "Filter readings that have any of the given tags (comma-separated).",
+                                    "disabled": false
+                                },
+                                {
+                                    "key": "tags_exact",
+                                    "value": "gusty%2Csteady",
+                                    "description": "Filter readings that have exactly the given set of tags (comma-separated).",
+                                    "disabled": false
+                                }
+                            ],
+                            "raw": "{{baseUrl}}\/api\/readings?tags_any=gusty%2Csteady&tags_exact=gusty%2Csteady"
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Paginated list of readings, filterable by tags_any \/ tags_exact."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST \/api\/readings \u2014 create (syncs tags by name).",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/readings",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/readings"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"speed\":12.5,\"recorded_at\":\"2026-05-23T12:00:00\",\"anemometer\":\"550e8400-e29b-41d4-a716-446655440000\",\"tags\":[\"gusty\",\"steady\"]}"
+                        },
+                        "description": "Create a new reading with optional tag synchronization."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "GET \/api\/readings\/{id} \u2014 show reading.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/readings\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/readings\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "660e8400-e29b-41d4-a716-446655440001",
+                                    "description": "The UUID of the reading."
+                                }
+                            ]
+                        },
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Show a specific reading with embedded anemometer."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "PUT\/PATCH \/api\/readings\/{id} \u2014 update (re-syncs tags when provided).",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/readings\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/readings\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "660e8400-e29b-41d4-a716-446655440001",
+                                    "description": "The UUID of the reading."
+                                }
+                            ]
+                        },
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"speed\":15.3,\"recorded_at\":\"2026-05-23T14:00:00\",\"tags\":[\"gusty\"]}"
+                        },
+                        "description": "Update a reading and optionally re-sync tags."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "DELETE \/api\/readings\/{id} \u2014 delete reading.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/readings\/:id",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/readings\/:id",
+                            "variable": [
+                                {
+                                    "id": "id",
+                                    "key": "id",
+                                    "value": "660e8400-e29b-41d4-a716-446655440001",
+                                    "description": "The UUID of the reading."
+                                }
+                            ]
+                        },
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": null,
+                        "description": "Delete a specific reading."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "POST \/api\/readings\/export \u2014 export readings as JSON or CSV.",
+                    "request": {
+                        "url": {
+                            "host": "{{baseUrl}}",
+                            "path": "api\/readings\/export",
+                            "query": [],
+                            "raw": "{{baseUrl}}\/api\/readings\/export"
+                        },
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application\/json"
+                            },
+                            {
+                                "key": "Accept",
+                                "value": "application\/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"format\":\"csv\"}"
+                        },
+                        "description": "Export readings with optional tag filtering. Returns a file download. Supports json and csv formats."
+                    },
+                    "response": [
+                        {
+                            "header": [],
+                            "code": 200,
+                            "body": "{\"speed\": 12.5, \"recorded_at\": \"2026-05-23T12:00:00Z\", \"anemometer_id\": \"550e8400-e29b-41d4-a716-446655440000\", \"tags\": [\"gusty\"]}",
+                            "name": "File download (CSV or JSON)."
+                        },
+                        {
+                            "header": [],
+                            "code": 422,
+                            "body": "{\"message\": \"Invalid format. Supported: json, csv\"}",
+                            "name": "Invalid format."
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "key",
+                "type": "string"
+            }
+        ]
+    }
+}

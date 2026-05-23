@@ -4,6 +4,11 @@
 /public/storage
 /storage/*.key
 /storage/pail
+/storage/framework/views
+storage/framework/sessions
+storage/app/private/exports
+storage/logs/laravel.log
+storage/logs/*.log
 /vendor
 .env
 .env.backup

@@ -17,6 +17,8 @@ use Illuminate\Validation\ValidationException;
  *
  * Returns the Sanctum personal access token plaintext exactly once, the
  * same ergonomic contract DRF's obtain_auth_token provides.
+ *
+ * @unauthenticated
  */
 class AuthTokenController extends Controller
 {

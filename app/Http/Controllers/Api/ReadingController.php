@@ -15,6 +15,8 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * Port of wind_for_life/apps/anemometers/api/views.py::ReadingViewSet.
@@ -43,7 +45,7 @@ class ReadingController extends Controller
 
         return DrfPagination::shape(
             $readings,
-            fn (Reading $r) => (new ReadingResource($r))->resolve(),
+            fn(Reading $r) => (new ReadingResource($r))->resolve(),
         );
     }
 
@@ -94,7 +96,7 @@ class ReadingController extends Controller
         unset($data['tags']);
 
         DB::transaction(function () use ($reading, $data, $hasTags, $tagNames): void {
-            if (! empty($data)) {
+            if (!empty($data)) {
                 $reading->update($data);
             }
             if ($hasTags) {
@@ -127,8 +129,8 @@ class ReadingController extends Controller
     protected function syncTags(Reading $reading, array $names): void
     {
         $clean = collect($names)
-            ->map(fn ($n) => trim((string) $n))
-            ->filter(fn ($n) => $n !== '')
+            ->map(fn($n) => trim((string) $n))
+            ->filter(fn($n) => $n !== '')
             ->unique()
             ->values();
 
@@ -140,5 +142,73 @@ class ReadingController extends Controller
         })->all();
 
         $reading->tags()->sync($ids);
+    }
+
+    /**
+     * GET /api/readings/export — stream all readings as CSV.
+     *
+     * Note: This is a Part-1.
+     */
+    public function export(Request $request): StreamedResponse|JsonResponse
+    {
+        $format = $request->input('format', 'json');
+        abort_if(!in_array($format, ['json', 'csv'], true), 422, 'Invalid format. Supported: json, csv');
+
+        $query = Reading::query();
+        $query = ReadingFilter::apply($query, $request->only(['tags_any', 'tags_exact']));
+
+        $readings = $query->with(['anemometer', 'tags'])->get();
+
+        if ($format === 'csv') {
+            return $this->exportCsv($readings);
+        }
+
+        return response()->json(ReadingResource::collection($readings));
+    }
+
+    protected function exportCsv($readings): StreamedResponse
+    {
+        $filename = 'readings-export-' . now()->format('Y-m-d-His') . '.csv';
+
+        $csvHeaders = [
+            'id',
+            'speed',
+            'recorded_at',
+            'anemometer_id',
+            'anemometer_name',
+            'anemometer_latitude',
+            'anemometer_longitude',
+            'tags',
+        ];
+
+        $stream = fopen('php://temp', 'w');
+        fputcsv($stream, $csvHeaders);
+
+        foreach ($readings as $reading) {
+            fputcsv($stream, [
+                $reading->id,
+                $reading->speed,
+                optional($reading->recorded_at)->toISOString(),
+                $reading->anemometer_id,
+                $reading->anemometer?->name,
+                $reading->anemometer?->latitude,
+                $reading->anemometer?->longitude,
+                $reading->tags->pluck('name')->implode(';'),
+            ]);
+        }
+
+        rewind($stream);
+        $content = stream_get_contents($stream);
+        fclose($stream);
+
+        $dir = 'exports';
+        if (!Storage::exists($dir)) {
+            Storage::makeDirectory($dir);
+        }
+        Storage::put($dir . '/' . $filename, $content);
+
+        return response()->streamDownload(function () use ($content) {
+            echo $content;
+        }, $filename, ['Content-Type' => 'text/csv']);
     }
 }

@@ -105,3 +105,55 @@ it('rejects reading creation for invalid anemometer uuid', function (): void {
     $response->assertStatus(422);
     $response->assertJsonValidationErrors(['anemometer']);
 });
+
+it('exports readings as JSON', function (): void {
+    actingAsUser();
+    Anemometer::factory()->withReadings(3)->create();
+
+    $response = $this->postJson('/api/readings/export', ['format' => 'json']);
+
+    $response->assertOk();
+    expect($response->json())->toBeArray();
+    expect($response->json('0'))->toHaveKeys(['id', 'speed', 'recorded_at', 'tags']);
+});
+
+it('exports readings as CSV', function (): void {
+    actingAsUser();
+    Anemometer::factory()->withReadings(3)->create();
+
+    $response = $this->post('/api/readings/export', ['format' => 'csv']);
+
+    $response->assertOk();
+    expect($response->headers->get('Content-Type'))->toContain('text/csv');
+    expect($response->headers->get('Content-Disposition'))->toContain('.csv');
+    expect($response->streamedContent())->toContain('speed,recorded_at,anemometer_id');
+});
+
+it('respects tag filters in export', function (): void {
+    actingAsUser();
+    $anemometer = Anemometer::factory()->create();
+    $reading = Reading::factory()->for($anemometer)->hasAttached(
+        \App\Models\Tag::firstOrCreate(['name' => 'gusty'])
+    )->create();
+    Reading::factory()->for($anemometer)->create(); // no tags
+
+    $response = $this->postJson('/api/readings/export', ['format' => 'json', 'tags_any' => 'gusty']);
+
+    $response->assertOk();
+    expect($response->json())->toHaveCount(1);
+    expect($response->json('0.id'))->toBe($reading->id);
+});
+
+it('rejects invalid export format', function (): void {
+    actingAsUser();
+
+    $response = $this->postJson('/api/readings/export', ['format' => 'xml']);
+
+    $response->assertStatus(422);
+});
+
+it('requires authentication for export', function (): void {
+    $response = $this->postJson('/api/readings/export', ['format' => 'json']);
+
+    $response->assertStatus(401);
+});
